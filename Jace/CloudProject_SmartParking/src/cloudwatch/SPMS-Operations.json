@@ -1,0 +1,65 @@
+{
+  "_comment": "CloudWatch dashboard source. Replace <region>, <account>, <api-id>. Then paste into 'View/edit source' on the dashboard.",
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0, "y": 0, "width": 12, "height": 6,
+      "properties": {
+        "title": "API Gateway requests",
+        "metrics": [
+          ["AWS/ApiGateway", "Count", "ApiName", "spms-api", "Stage", "prod"]
+        ],
+        "period": 60, "stat": "Sum", "region": "<region>", "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 0, "width": 12, "height": 6,
+      "properties": {
+        "title": "API 4XX vs 5XX",
+        "metrics": [
+          ["AWS/ApiGateway", "4XXError", "ApiName", "spms-api", "Stage", "prod"],
+          [".",              "5XXError", ".",          ".",         ".",     "."]
+        ],
+        "period": 300, "stat": "Sum", "region": "<region>", "view": "timeSeries", "stacked": true
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 6, "width": 12, "height": 6,
+      "properties": {
+        "title": "Lambda duration p50/p95",
+        "metrics": [
+          ["AWS/Lambda", "Duration", "FunctionName", "spms-create-reservation", {"stat": "p50"}],
+          ["...",                                 "spms-create-reservation", {"stat": "p95"}]
+        ],
+        "period": 60, "region": "<region>", "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 6, "width": 12, "height": 6,
+      "properties": {
+        "title": "DynamoDB capacity (Reservations)",
+        "metrics": [
+          ["AWS/DynamoDB", "ConsumedReadCapacityUnits",  "TableName", "Reservations"],
+          [".",            "ConsumedWriteCapacityUnits", ".",         "."]
+        ],
+        "period": 60, "stat": "Sum", "region": "<region>", "view": "timeSeries", "stacked": true
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 12, "width": 24, "height": 6,
+      "properties": {
+        "title": "Bookings created vs expired (custom)",
+        "metrics": [
+          ["SPMS", "BookingsCreated", "Environment", "prod"],
+          [".",    "BookingsExpired", ".",            "."],
+          [".",    "BookingsConflicted", ".",         "."]
+        ],
+        "period": 300, "stat": "Sum", "region": "<region>", "view": "timeSeries", "stacked": false
+      }
+    }
+  ]
+}

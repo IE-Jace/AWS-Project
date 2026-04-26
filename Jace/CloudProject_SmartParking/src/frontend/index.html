@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Parking Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Smart Parking</h1>
+        <nav>
+            <span id="who"></span>
+            <button id="signin">Sign in</button>
+            <button id="signout" hidden>Sign out</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="search">
+            <label>City <input id="city" placeholder="Dublin City" value="Dublin City" /></label>
+            <button id="go">Search</button>
+        </section>
+
+        <section id="lots"></section>
+
+        <section id="lot-detail" hidden>
+            <h2 id="lot-name"></h2>
+            <p id="lot-address"></p>
+            <div id="grid"></div>
+            <div id="reserve-panel" hidden>
+                <p>Selected: <strong id="sel-space"></strong></p>
+                <label>Until <input type="datetime-local" id="end" /></label>
+                <button id="reserve">Reserve</button>
+                <p id="msg"></p>
+            </div>
+        </section>
+
+        <section id="my-bookings">
+            <h2>My bookings</h2>
+            <ul id="my-list"></ul>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "_comment": "Permissions policy attached to role spms-scheduler-invoke. Trust policy is in scheduler-invoke-trust.json.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["lambda:InvokeFunction"],
+      "Resource": "arn:aws:lambda:<region>:<account>:function:spms-expire-reservation"
+    }
+  ]
+}

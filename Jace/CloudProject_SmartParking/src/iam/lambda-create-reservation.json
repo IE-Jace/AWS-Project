@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SpacesUpdate",
+      "Effect": "Allow",
+      "Action": ["dynamodb:UpdateItem", "dynamodb:GetItem"],
+      "Resource": "arn:aws:dynamodb:<region>:<account>:table/Spaces"
+    },
+    {
+      "Sid": "ReservationsPut",
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:<region>:<account>:table/Reservations"
+    },
+    {
+      "Sid": "SnsPublish",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:<region>:<account>:ReservationEvents"
+    },
+    {
+      "Sid": "SchedulerCreate",
+      "Effect": "Allow",
+      "Action": ["scheduler:CreateSchedule"],
+      "Resource": "arn:aws:scheduler:<region>:<account>:schedule/spms/*"
+    },
+    {
+      "Sid": "PassRoleToScheduler",
+      "Effect": "Allow",
+      "Action": ["iam:PassRole"],
+      "Resource": "arn:aws:iam::<account>:role/spms-scheduler-invoke",
+      "Condition": {
+        "StringEquals": { "iam:PassedToService": "scheduler.amazonaws.com" }
+      }
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents", "logs:CreateLogGroup"],
+      "Resource": "arn:aws:logs:<region>:<account>:*"
+    },
+    {
+      "Sid": "XRay",
+      "Effect": "Allow",
+      "Action": ["xray:PutTraceSegments", "xray:PutTelemetryRecords"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CustomMetricsOnly",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutMetricData"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": { "cloudwatch:namespace": "SPMS" }
+      }
+    }
+  ]
+}

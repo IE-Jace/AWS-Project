@@ -1,0 +1,30 @@
+{
+  "Lots": [
+    {
+      "PutRequest": {
+        "Item": {
+          "lotId":       {"S": "L1"},
+          "name":        {"S": "Trinity Square"},
+          "city":        {"S": "Dublin City"},
+          "address":     {"S": "Pearse St, Dublin 2"},
+          "totalSpaces": {"N": "10"},
+          "lat":         {"N": "53.343"},
+          "lng":         {"N": "-6.255"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "lotId":       {"S": "L2"},
+          "name":        {"S": "Stephen's Green Underground"},
+          "city":        {"S": "Dublin City"},
+          "address":     {"S": "St Stephen's Green W, Dublin 2"},
+          "totalSpaces": {"N": "10"},
+          "lat":         {"N": "53.337"},
+          "lng":         {"N": "-6.260"}
+        }
+      }
+    }
+  ]
+}

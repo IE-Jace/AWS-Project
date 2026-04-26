@@ -1,0 +1,93 @@
+### SPMS sample requests
+### Replace these variables in the AWS Console once everything is deployed.
+
+@base = https://YOUR_API_ID.execute-api.eu-west-1.amazonaws.com/prod
+@token = eyJhbGciOiJSUzI1NiIs....paste-a-real-jwt-here
+
+### -------------------------------------------------------
+### 1. Auth required — call without a token (expect 401)
+### -------------------------------------------------------
+GET {{base}}/lots HTTP/1.1
+
+### -------------------------------------------------------
+### 2. Search lots (expect 200)
+### -------------------------------------------------------
+GET {{base}}/lots?city=Dublin City HTTP/1.1
+Authorization: Bearer {{token}}
+
+### -------------------------------------------------------
+### 3. Get a single lot (expect 200)
+### -------------------------------------------------------
+GET {{base}}/lots/L1 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### -------------------------------------------------------
+### 4. Reserve — invalid body (expect 400 from API GW validator, no Lambda invoked)
+### -------------------------------------------------------
+POST {{base}}/reservations HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "lotId": "L1" }
+
+### -------------------------------------------------------
+### 5. Reserve — happy path (expect 201)
+### -------------------------------------------------------
+POST {{base}}/reservations HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lotId":   "L1",
+  "spaceId": "A1",
+  "end":     "2026-04-26T23:59:00Z"
+}
+
+### -------------------------------------------------------
+### 6. Reserve same space again (expect 409 — DynamoDB conditional write loses)
+### -------------------------------------------------------
+POST {{base}}/reservations HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lotId":   "L1",
+  "spaceId": "A1",
+  "end":     "2026-04-26T23:59:00Z"
+}
+
+### -------------------------------------------------------
+### 7. List my reservations (expect 200)
+### -------------------------------------------------------
+GET {{base}}/reservations/me HTTP/1.1
+Authorization: Bearer {{token}}
+
+### -------------------------------------------------------
+### 8. Cancel a reservation (expect 204)
+### -------------------------------------------------------
+DELETE {{base}}/reservations/PASTE-RES-ID HTTP/1.1
+Authorization: Bearer {{token}}
+
+### -------------------------------------------------------
+### 9. Cancel again (expect 404 — idempotent)
+### -------------------------------------------------------
+DELETE {{base}}/reservations/PASTE-RES-ID HTTP/1.1
+Authorization: Bearer {{token}}
+
+### -------------------------------------------------------
+### 10. Operator-only endpoint as a regular Driver (expect 403)
+### -------------------------------------------------------
+POST {{base}}/admin/spaces/L1/A1 HTTP/1.1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "OUT" }
+
+### -------------------------------------------------------
+### 11. Operator-only endpoint with an Operator-group token (expect 200)
+### -------------------------------------------------------
+POST {{base}}/admin/spaces/L1/A1 HTTP/1.1
+Authorization: Bearer {{operator_token}}
+Content-Type: application/json
+
+{ "status": "OUT" }

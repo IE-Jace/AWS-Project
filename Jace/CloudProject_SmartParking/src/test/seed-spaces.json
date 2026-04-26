@@ -1,0 +1,24 @@
+{
+  "Spaces": [
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A1"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A2"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A3"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A4"},  "status": {"S": "OUT"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A5"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A6"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A7"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A8"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A9"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L1"}, "spaceId": {"S": "A10"}, "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B1"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B2"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B3"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B4"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B5"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B6"},  "status": {"S": "OUT"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B7"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B8"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B9"},  "status": {"S": "FREE"}}}},
+    {"PutRequest": {"Item": {"lotId": {"S": "L2"}, "spaceId": {"S": "B10"}, "status": {"S": "FREE"}}}}
+  ]
+}
